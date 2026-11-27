@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head>
 <meta charset="utf-8"/>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2203803776884552');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
+
 <title>Diurie Fit Black Oficial – Bp 20% – DiurieFit Black</title>
 <meta content="max-image-preview:large" name="robots"/>
 
@@ -69,19 +84,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 
 
 
-<!-- HFCM by 99 Robots - Snippet # 1: google ads -->
-<!-- Google Tag Manager -->
 
-<!-- End Google Tag Manager -->
-<!-- /end HFCM by 99 Robots -->
-<!-- HFCM by 99 Robots - Snippet # 2: Tag Google G-0K1VHB49JD -->
-<!-- Google tag (gtag.js) -->
-
-
-<!-- /end HFCM by 99 Robots -->
-<!-- HFCM by 99 Robots - Snippet # 3: b4you -->
-
-<!-- /end HFCM by 99 Robots -->
 
 
 <style>
@@ -108,6 +111,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/></head>
 <body class="wp-singular page-template page-template-elementor_canvas page page-id-4557 wp-custom-logo wp-embed-responsive wp-theme-twentytwenty singular enable-search-modal has-post-thumbnail has-no-pagination not-showing-comments show-avatars elementor_canvas footer-top-hidden elementor-default elementor-template-canvas elementor-kit-6 elementor-page elementor-page-4557">
+<!-- Meta Pixel: fallback sem JavaScript -->
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2203803776884552&amp;ev=PageView&amp;noscript=1"/></noscript>
 <a class="skip-link screen-reader-text" href="#site-content">Pular para o conteúdo</a> <div class="elementor elementor-4557" data-elementor-id="4557" data-elementor-post-type="page" data-elementor-type="wp-page">
 <div class="elementor-element elementor-element-e1d33e8 e-con-full e-flex e-con e-parent" data-e-type="container" data-element_type="container" data-id="e1d33e8">
 <div class="elementor-element elementor-element-d040f80 elementor-widget elementor-widget-html" data-e-type="widget" data-element_type="widget" data-id="d040f80" data-widget_type="html.default">
@@ -714,6 +719,19 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
   }
   each('[data-ndf-fl]',function(b){b.addEventListener('click',function(){st.fl=b.getAttribute('data-ndf-fl');update()})});
   update();
+
+  /* Início do checkout: somente nos links que saem para a Braip. */
+  root.addEventListener('click',function(event){
+    var link=event.target.closest&&event.target.closest('a[data-ndf-cta]');
+    if(!link||event.defaultPrevented||typeof window.fbq!=='function')return;
+    var destination=new URL(link.href,window.location.href);
+    if(destination.hostname!=='ev.braip.com'||destination.pathname!=='/ref')return;
+    var kit=KITS[st.fl][st.qty];
+    window.fbq('track','InitiateCheckout',{
+      value:kit[0],currency:'BRL',num_items:potes(st.fl,st.qty),
+      content_name:'Diurie Fit Black '+(st.fl==='mix'?'Laranja + Maçã Verde':SABOR[st.fl])
+    });
+  });
 
   /* contador de 15 min por visitante */
   var KEY='ndf-deadline',end=0;

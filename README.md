@@ -28,3 +28,14 @@ Abra `http://localhost:8000`.
 Os botões de compra usam links externos de afiliado da Braip. Algumas imagens das opções Maçã Verde e dos kits mistos carregam do domínio `diuriefit.com` e dependem da disponibilidade desse serviço.
 
 `teste-checkout.html` é uma página auxiliar de diagnóstico e fica fora do deploy via `.vercelignore`. O ZIP de backup não é versionado nem publicado.
+
+## Rastreamento Meta
+
+O único pixel da página é `2203803776884552`:
+
+- `PageView` ao carregar a página (com fallback `noscript`).
+- `InitiateCheckout` ao clicar em um botão de compra que direciona para a Braip, com valor do kit selecionado, moeda BRL e quantidade de potes. É o início pela página de oferta; não confirma que o checkout de destino carregou.
+
+A página não dispara `Purchase`, pois não recebe confirmação de pagamento da Braip. O evento de compra depende de configurar o pixel na campanha/checkout da Braip. Se o `InitiateCheckout` também for ativado na Braip, remova uma das duas origens para não contar a mesma etapa duas vezes.
+
+Os links de afiliado permanecem os fornecidos originalmente. Troque-os pelos links da campanha vinculada ao pixel quando essa configuração estiver concluída, preservando a correspondência entre sabor e kit.
