@@ -1,0 +1,7 @@
+.git/
+.vercel/
+.env
+.env.*
+*.zip
+README.md
+teste-checkout.html

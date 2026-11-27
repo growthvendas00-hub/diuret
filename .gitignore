@@ -1,0 +1,14 @@
+# Backups and local files
+*.zip
+.DS_Store
+Thumbs.db
+
+# Credentials and deployment metadata
+.env
+.env.*
+!.env.example
+.vercel/
+
+# Dependencies and generated files
+node_modules/
+__pycache__/
